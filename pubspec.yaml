@@ -1,0 +1,30 @@
+name: dsw55184
+description: "A new Flutter project."
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/images/logo.png
+    - assets/images/ellipse.png
+    - assets/icons/
+    - assets/icons/ico_user.png
+    - assets/icons/ico_password.png
+    - assets/icons/ico_back.png
+    - assets/icons/ico_eye.png
+    - assets/icons/ico_email.png
