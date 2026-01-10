@@ -17,4 +17,11 @@ class MyTexts {
   static const fullNameInputPlaceholder = "Full Name";
   static const emailInputPlaceholder = "Email";
   static const confirmPasswordInputPlaceholder = "Confirm password?";
+
+  // Input error message
+  static const fullNameMessageError = "Invalid full name.";
+  static const emailMessageError = "Invalid email.";
+  static const passwordMessageError = "Invalid password.";
+  static const confirmMessageError = "Passwords isn't same.";
+  static const invalidValues = "Invalid values.";
 }
