@@ -2,8 +2,8 @@ import 'package:dsw55184/utils/my_colors.dart';
 import 'package:dsw55184/utils/my_icons.dart';
 import 'package:dsw55184/utils/my_images.dart';
 import 'package:dsw55184/utils/my_texts.dart';
-import 'package:dsw55184/utils/navigation.dart';
-import 'package:dsw55184/utils/validators.dart';
+import 'package:dsw55184/utils/validators/validators.dart';
+import 'package:dsw55184/views/register/register_viewmodel.dart';
 import 'package:dsw55184/widgets/buttons/custom_back_button.dart';
 import 'package:dsw55184/widgets/buttons/custom_button.dart';
 import 'package:dsw55184/widgets/clickable_text/clickable_text.dart';
@@ -19,69 +19,13 @@ class RegisterView extends StatefulWidget {
 }
 
 class _RegisterViewState extends State<RegisterView> {
-  final fullNameController = TextEditingController();
-  final emailController = TextEditingController();
-  final passwordController = TextEditingController();
-  final confirmPasswordController = TextEditingController();
+  late final RegisterViewModel _controller;
 
-  bool _showErrorFullName = false;
-  bool _showErrorEmail = false;
-  bool _showErrorPassword = false;
-  bool _showErrorConfirmPassword = false;
-
-  void _onSignUp() {
-    setState(() {
-      _showErrorFullName = false;
-      _showErrorEmail = false;
-      _showErrorPassword = false;
-      _showErrorConfirmPassword = false;
-    });
-
-    final fullName = fullNameController.text.trim();
-    final email = emailController.text.trim();
-    final password = passwordController.text.trim();
-    final confirmPassword = confirmPasswordController.text.trim();
-
-    bool hasError = false;
-
-    if (!isValidFullName(fullName)) {
-      _showErrorFullName = true;
-      hasError = true;
-    }
-
-    if (!isValidEmail(email)) {
-      _showErrorEmail = true;
-      hasError = true;
-    }
-
-    if (!isValidPassword(password)) {
-      _showErrorPassword = true;
-      hasError = true;
-    }
-
-    if (!isValidConfirmPassword(password, confirmPassword)) {
-      _showErrorConfirmPassword = true;
-      hasError = true;
-    }
-
-
-    if (hasError) {
-      setState(() {});
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text("Invalid data"),
-          backgroundColor: Colors.red,
-        ),
-      );
-      return;
-    }
-
-    AppNavigator.navigateToHome(context);
+  @override
+  void initState() {
+    super.initState();
+    _controller = RegisterViewModel();
   }
-
-  void _handleOnPressBackButton() => AppNavigator.navigateToBack(context);
-
-  void _handleOnTapClickableButton() => AppNavigator.navigateToLogin(context);
 
   @override
   Widget build(BuildContext context) {
@@ -93,81 +37,74 @@ class _RegisterViewState extends State<RegisterView> {
           children: [
             SizedBox(
               child: SingleChildScrollView(
-                // height: double.infinity,
                 child: Column(
                   children: [
-                    SizedBox(height: 20.0),
+                    const SizedBox(height: 20),
                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 12.0),
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
                       child: CustomBackButton(
                         text: MyTexts.back,
-                        onPress: _handleOnPressBackButton,
+                        onPress: () => _controller.onBackButtonPressed(context),
                       ),
                     ),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 20),
 
                       child: Form(
+                        key: _controller.formKey,
                         child: Column(
                           children: [
-                            SizedBox(height: 101.0),
-                            HeaderText(text: MyTexts.signUp),
-                            SizedBox(height: 46.0),
+                            const SizedBox(height: 101),
+                            const HeaderText(text: MyTexts.signUp),
+                            const SizedBox(height: 46),
                             CustomInput(
                               textLabel: MyTexts.fullNameInputPlaceholder,
-                              controller: fullNameController,
+                              controller: _controller.fullNameController,
                               prefixIcon: MyIcons.userLightIcon,
-                              showError: _showErrorFullName,
-                              errorText: _showErrorFullName
-                                  ? MyTexts.fullNameMessageError
-                                  : null,
+                              validator: FormValidators.fullName,
                             ),
-                            SizedBox(height: 40.0),
+                            const SizedBox(height: 40),
                             CustomInput(
                               textLabel: MyTexts.emailInputPlaceholder,
-                              controller: emailController,
+                              controller: _controller.emailController,
                               prefixIcon: MyIcons.emailIcon,
-                              showError: _showErrorEmail,
-                              errorText: _showErrorEmail
-                                  ? MyTexts.emailMessageError
-                                  : null,
+                              validator: FormValidators.email,
                             ),
-                            SizedBox(height: 40.0),
+                            const SizedBox(height: 40),
                             CustomInput(
                               textLabel: MyTexts.passwordInputPlaceholder,
-                              controller: passwordController,
+                              controller: _controller.passwordController,
                               prefixIcon: MyIcons.passwordOutlineIcon,
                               suffixIcon: MyIcons.eyeIcon,
                               obscure: true,
-                              showError: _showErrorPassword,
-                              errorText: _showErrorPassword
-                                  ? MyTexts.passwordMessageError
-                                  : null,
+                              validator: FormValidators.password,
                             ),
-                            SizedBox(height: 40.0),
+                            const SizedBox(height: 40),
                             CustomInput(
-                              textLabel: MyTexts.confirmPasswordInputPlaceholder,
-                              controller: confirmPasswordController,
+                              textLabel:
+                                  MyTexts.confirmPasswordInputPlaceholder,
+                              controller: _controller.confirmPasswordController,
                               prefixIcon: MyIcons.passwordOutlineIcon,
                               suffixIcon: MyIcons.eyeIcon,
                               obscure: true,
-                              showError: _showErrorConfirmPassword,
-                              errorText: _showErrorConfirmPassword
-                                  ? MyTexts.confirmMessageError
-                                  : null,
+                              validator: (value) =>
+                                  FormValidators.confirmPassword(
+                                    value,
+                                    _controller.passwordController.text,
+                                  ),
                             ),
-                            SizedBox(height: 80.0),
+                            const SizedBox(height: 80),
                             CustomButton(
                               title: MyTexts.signUp,
-                              onPress: _onSignUp,
+                              onPress: ()=>_controller.onSingUpPressed(context),
                             ),
-                            SizedBox(height: 140.0),
+                            const SizedBox(height: 60),
                             ClickableText(
                               normalText: MyTexts.alreadyHaveAnAccount,
                               clickableText: MyTexts.signIn,
-                              onTap: _handleOnTapClickableButton,
+                              onTap: ()=>_controller.onLoginPressed(context),
                             ),
-                            SizedBox(height: 62),
+                            const SizedBox(height: 62),
                           ],
                         ),
                       ),
@@ -179,7 +116,7 @@ class _RegisterViewState extends State<RegisterView> {
             Positioned(
               right: 0,
               top: 0,
-              child: Image.asset(MyImages.double_elipse_corner),
+              child: Image.asset(MyImages.doubleElipseCorner),
             ),
           ],
         ),

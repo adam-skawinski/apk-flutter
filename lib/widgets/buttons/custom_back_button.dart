@@ -6,9 +6,10 @@ class CustomBackButton extends StatelessWidget {
   final VoidCallback onPress;
 
   const CustomBackButton({
-    super.key,
     required this.text,
     required this.onPress,
+    super.key,
+
   });
 
   @override

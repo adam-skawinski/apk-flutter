@@ -12,7 +12,7 @@ class HeaderText extends StatelessWidget {
       alignment: Alignment.centerLeft,
       child: Text(
         text,
-        style: TextStyle(
+        style: const TextStyle(
           color: MyColors.purpleColor,
           fontWeight: FontWeight.bold,
           fontSize: 30,

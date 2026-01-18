@@ -2,6 +2,8 @@ import 'package:dsw55184/utils/my_colors.dart';
 import 'package:flutter/material.dart';
 
 class CustomButton extends StatelessWidget {
+  final bool isLoading;
+
   final String title;
   final VoidCallback onPress;
   final Color buttonColor;
@@ -11,12 +13,14 @@ class CustomButton extends StatelessWidget {
   final double fontSize;
 
   const CustomButton({
-    super.key,
     required this.title,
     required this.onPress,
+    super.key,
+    this.isLoading = false,
     this.buttonColor = MyColors.purpleButtonColor,
     this.textColor = MyColors.whiteColor,
     this.height = 50,
+
     this.borderRadius = 12,
     this.fontSize = 16,
   });
@@ -26,7 +30,7 @@ class CustomButton extends StatelessWidget {
     return SizedBox(
       width: double.infinity,
       child: ElevatedButton(
-        onPressed: onPress,
+        onPressed: isLoading ? null : onPress,
         style: ElevatedButton.styleFrom(
           fixedSize: Size(double.infinity, height),
           shape: RoundedRectangleBorder(
@@ -34,10 +38,19 @@ class CustomButton extends StatelessWidget {
           ),
           backgroundColor: buttonColor,
         ),
-        child: Text(
-          title,
-          style: TextStyle(color: textColor, fontSize: fontSize),
-        ),
+        child: isLoading
+            ? const SizedBox(
+                height: 22,
+                width: 22,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  color: MyColors.purpleColor,
+                ),
+              )
+            : Text(
+                title,
+                style: TextStyle(color: textColor, fontSize: fontSize),
+              ),
       ),
     );
   }

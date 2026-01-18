@@ -1,0 +1,68 @@
+import 'package:dsw55184/app/app_routes_path.dart';
+import 'package:dsw55184/data/models/note.dart';
+import 'package:dsw55184/data/services/note_service.dart';
+import 'package:dsw55184/data/services/shared_preferences_service.dart';
+import 'package:dsw55184/views/add_note/form_note_view.dart';
+import 'package:dsw55184/views/add_note/form_note_viewmodel.dart';
+import 'package:dsw55184/views/home/home_view.dart';
+import 'package:dsw55184/views/home/home_viewmodel.dart';
+import 'package:dsw55184/views/login/login_view.dart';
+import 'package:dsw55184/views/register/register_view.dart';
+import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
+
+GoRouter createRouter() {
+  return GoRouter(
+    initialLocation: AppRoutesPath.login,
+    redirect: (context, state) async {
+      final isLoggedIn = await SharedPreferencesService.getLoginStatus();
+
+      if (isLoggedIn &&
+          (state.uri.path == AppRoutesPath.login ||
+              state.uri.path == AppRoutesPath.register) &&
+          state.uri.path != AppRoutesPath.home) {
+        return AppRoutesPath.home;
+      }
+
+      if (!isLoggedIn && state.uri.path == AppRoutesPath.home) {
+        return AppRoutesPath.login;
+      }
+
+      return null;
+    },
+    routes: [
+      GoRoute(
+        path: AppRoutesPath.login,
+        builder: (_, _) => const LoginView(),
+      ),
+      GoRoute(
+        path: AppRoutesPath.register,
+        builder: (_, _) => const RegisterView(),
+      ),
+      GoRoute(
+        path: AppRoutesPath.home,
+        builder: (_, _) => ChangeNotifierProvider(
+          create: (_) => HomeViewModel(NoteService.instance),
+          child: const HomeView(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutesPath.addNote,
+        builder: (_, _) => ChangeNotifierProvider(
+          create: (_) => FormNoteViewModel(NoteService.instance),
+          child: const FormNoteView(),
+        ),
+      ),
+      GoRoute(
+        path: '${AppRoutesPath.editNote}/:id',
+        builder: (context, state) {
+          final note = state.extra! as Note;
+          return ChangeNotifierProvider(
+            create: (_) => FormNoteViewModel(NoteService.instance, note: note),
+            child: const FormNoteView(),
+          );
+        },
+      ),
+    ],
+  );
+}

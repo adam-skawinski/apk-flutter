@@ -8,30 +8,27 @@ class ClickableText extends StatelessWidget {
   final VoidCallback onTap;
 
   const ClickableText({
-    super.key,
     required this.normalText,
     required this.clickableText,
     required this.onTap,
+    super.key,
   });
 
   @override
   Widget build(BuildContext context) {
     return Align(
-      alignment: Alignment.center,
       child: RichText(
         text: TextSpan(
           text: normalText,
-          style: TextStyle(color: MyColors.purpleColor),
+          style: const TextStyle(color: MyColors.purpleColor),
           children: <TextSpan>[
             TextSpan(
               text: clickableText,
-              style: TextStyle(
+              style: const TextStyle(
                 fontWeight: FontWeight.bold,
                 color: MyColors.purpleColor,
               ),
-              recognizer: TapGestureRecognizer()
-                ..onTap = onTap
-              ,
+              recognizer: TapGestureRecognizer()..onTap = onTap,
             ),
           ],
         ),

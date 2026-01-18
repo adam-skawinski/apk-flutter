@@ -1,0 +1,7 @@
+abstract class AppRoutesPath {
+  static const String login = '/login';
+  static const String register = '/register';
+  static const String home = '/home';
+  static const String addNote = '/add-note';
+  static const String editNote = '/edit-note';
+}
