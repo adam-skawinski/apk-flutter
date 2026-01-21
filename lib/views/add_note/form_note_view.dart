@@ -1,5 +1,6 @@
 import 'package:dsw55184/app/app_routes_path.dart';
 import 'package:dsw55184/utils/my_colors.dart';
+import 'package:dsw55184/utils/my_texts.dart';
 import 'package:dsw55184/utils/validators/validators.dart';
 import 'package:dsw55184/views/add_note/form_note_viewmodel.dart';
 import 'package:dsw55184/widgets/buttons/custom_button.dart';
@@ -18,7 +19,9 @@ class FormNoteView extends StatelessWidget {
     return Scaffold(
       backgroundColor: MyColors.whiteColor,
       appBar: AppBar(
-        title: Text(viewModel.isEditingMode ? 'Edit Note' : 'Add Note'),
+        title: Text(
+          viewModel.isEditingMode ? MyTexts.editNote : MyTexts.addNote,
+        ),
         actions: [
           IconButton(
             onPressed: () => context.go(AppRoutesPath.home),
@@ -37,14 +40,13 @@ class FormNoteView extends StatelessWidget {
                 child: Column(
                   children: [
                     CustomInput(
-                      textLabel: 'Title *',
+                      textLabel: MyTexts.titleInputPlaceholder,
                       controller: viewModel.titleController,
                       validator: FormValidators.titleNote,
-
                     ),
                     const SizedBox(height: 20),
                     CustomInput(
-                      textLabel: 'Description *',
+                      textLabel: MyTexts.descriptionInputPlaceholder,
                       controller: viewModel.descriptionController,
                       validator: FormValidators.descriptionNote,
                       maxLine: 40,
@@ -55,7 +57,7 @@ class FormNoteView extends StatelessWidget {
               const SizedBox(height: 20),
 
               CustomButton(
-                title: viewModel.isEditingMode ? 'Save' : 'Add',
+                title: viewModel.isEditingMode ? MyTexts.save : MyTexts.add,
                 isLoading: viewModel.isSaving,
                 onPress: () async {
                   final success = await viewModel.saveNote();

@@ -48,7 +48,8 @@ class HomeViewModel with ChangeNotifier {
     _isLoading = true;
     _error = null;
     notifyListeners();
-    await Future<void>.delayed(const Duration(seconds: 2));
+    await Future<void>.delayed(
+        const Duration(seconds: 1)); // WARRING: Only for debug/dev
     try {
       _notes = await _service.getAllNotes();
     } catch (err) {

@@ -17,6 +17,8 @@ class MyTexts {
   static const fullNameInputPlaceholder = 'Full Name';
   static const emailInputPlaceholder = 'Email';
   static const confirmPasswordInputPlaceholder = 'Confirm password?';
+  static const titleInputPlaceholder = 'Title';
+  static const descriptionInputPlaceholder = 'Description';
 
   // Input error message
   static const fullNameMessageError = 'Invalid full name.';
@@ -27,4 +29,10 @@ class MyTexts {
 
   // App bar
   static const myNotes = 'My notes';
+
+  static const emptyNotes = "You don't have any note yet :(";
+  static const editNote = 'Edit Note';
+  static const addNote = 'Add Note';
+  static const add = 'Add';
+  static const save = 'Save';
 }

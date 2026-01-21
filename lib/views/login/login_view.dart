@@ -9,26 +9,16 @@ import 'package:dsw55184/widgets/clickable_text/clickable_text.dart';
 import 'package:dsw55184/widgets/custom_input.dart';
 import 'package:dsw55184/widgets/texts/header_text.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
-class LoginView extends StatefulWidget {
+class LoginView extends StatelessWidget {
   const LoginView({super.key});
 
-  @override
-  State<LoginView> createState() => _LoginViewState();
-}
-
-class _LoginViewState extends State<LoginView> {
-  late final LoginViewModel _controller;
-  final verticalSpaceForm = 40.0;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = LoginViewModel();
-  }
+  double get verticalSpaceForm => 40;
 
   @override
   Widget build(BuildContext context) {
+    final viewModel = context.read<LoginViewModel>();
     return SafeArea(
       child: Scaffold(
         backgroundColor: MyColors.whiteColor,
@@ -40,7 +30,7 @@ class _LoginViewState extends State<LoginView> {
               child: Column(
                 children: [
                   Form(
-                    key: _controller.formKey,
+                    key: viewModel.formKey,
                     child: Column(
                       children: [
                         const SizedBox(height: 62),
@@ -50,23 +40,23 @@ class _LoginViewState extends State<LoginView> {
                         const SizedBox(height: 46),
                         CustomInput(
                           textLabel: MyTexts.emailOrUserNameInputPlaceholder,
-                          controller: _controller.emailController,
+                          controller: viewModel.emailController,
                           prefixIcon: MyIcons.userLightIcon,
                           validator: (value) => FormValidators.fullNameOrEmail(
                             value,
-                            _controller.validEmail,
+                            viewModel.validEmail,
                           ),
                         ),
                         SizedBox(height: verticalSpaceForm),
                         CustomInput(
                           textLabel: MyTexts.passwordInputPlaceholder,
-                          controller: _controller.passwordController,
+                          controller: viewModel.passwordController,
                           prefixIcon: MyIcons.passwordOutlineIcon,
                           suffixIcon: MyIcons.eyeIcon,
                           obscure: true,
                           validator: (value) => FormValidators.password(
                             value,
-                            _controller.validPassword,
+                            viewModel.validPassword,
                           ),
                         ),
                       ],
@@ -87,13 +77,13 @@ class _LoginViewState extends State<LoginView> {
                   CustomButton(
                     title: MyTexts.signIn,
                     borderRadius: 15,
-                    onPress: () => _controller.onSignInPressed(context),
+                    onPress: () => viewModel.onSignInPressed(context),
                   ),
                   const SizedBox(height: 80),
                   ClickableText(
                     normalText: MyTexts.dontHaveAccount,
                     clickableText: MyTexts.signUp,
-                    onTap: () => _controller.onRegisterPressed(context),
+                    onTap: () => viewModel.onRegisterPressed(context),
                   ),
                   const SizedBox(height: 62),
                 ],

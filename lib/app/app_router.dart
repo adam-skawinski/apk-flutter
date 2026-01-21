@@ -7,7 +7,9 @@ import 'package:dsw55184/views/add_note/form_note_viewmodel.dart';
 import 'package:dsw55184/views/home/home_view.dart';
 import 'package:dsw55184/views/home/home_viewmodel.dart';
 import 'package:dsw55184/views/login/login_view.dart';
+import 'package:dsw55184/views/login/login_viewmodel.dart';
 import 'package:dsw55184/views/register/register_view.dart';
+import 'package:dsw55184/views/register/register_viewmodel.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
@@ -33,11 +35,17 @@ GoRouter createRouter() {
     routes: [
       GoRoute(
         path: AppRoutesPath.login,
-        builder: (_, _) => const LoginView(),
+        builder: (_, _) => ChangeNotifierProvider(
+          create: (_) => LoginViewModel(),
+          child: const LoginView(),
+        ),
       ),
       GoRoute(
         path: AppRoutesPath.register,
-        builder: (_, _) => const RegisterView(),
+        builder: (_, _) => ChangeNotifierProvider(
+          create: (_) => RegisterViewModel(),
+          child: const RegisterView(),
+        ),
       ),
       GoRoute(
         path: AppRoutesPath.home,

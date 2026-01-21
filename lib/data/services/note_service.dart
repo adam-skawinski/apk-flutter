@@ -3,6 +3,7 @@ import 'package:dsw55184/data/tables_column/note_fields.dart';
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 
+//TODO: create docs
 class NoteService {
   static Database? _db;
   static final NoteService instance = NoteService._instance();
@@ -29,13 +30,12 @@ class NoteService {
   Future<void> _onCreate(Database db, int version) async {
     await db.execute('''
       CREATE TABLE ${NoteFields.tableName} (
-        ${NoteFields.idColumn} INTEGER PRIMARY KEY AUTOINCREMENT,
-        ${NoteFields.title} TEXT NOT NULL,
-        ${NoteFields.description} TEXT NOT NULL,
-        ${NoteFields.lastModified} TEXT NOT NULL
+        ${NoteFields.id} ,
+        ${NoteFields.title} ,
+        ${NoteFields.description} ,
+        ${NoteFields.lastModified} 
       )
     ''');
-    //   TODO:LOGGER
   }
 
   //// Add task
@@ -57,19 +57,19 @@ class NoteService {
   //// [@return] - Return all notes
   Future<List<Note>> getAllNotes() async {
     final db = await database;
-    final noteMap = await db.query(
+    final noteMaps = await db.query(
       NoteFields.tableName,
       orderBy: '${NoteFields.lastModified} DESC',
     );
-    if (noteMap.isEmpty) return [];
-    return [for (final note in noteMap) Note.fromMap(note)];
+    if (noteMaps.isEmpty) return [];
+    return [for (final note in noteMaps) Note.fromMap(note)];
   }
 
   Future<Note?> getNoteById({required int id}) async {
     final db = await database;
     final noteMap = await db.query(
       NoteFields.tableName,
-      where: '${NoteFields.idColumn} = ?',
+      where: '${NoteFields.id} = ?',
       whereArgs: [id],
     );
     if (noteMap.isEmpty) return null;
@@ -90,7 +90,7 @@ class NoteService {
           NoteFields.description: description,
           NoteFields.lastModified: DateTime.now().toIso8601String(),
         },
-        where: '${NoteFields.idColumn} = ?',
+        where: '${NoteFields.id} = ?',
         whereArgs: [id],
       ),
     );
@@ -100,8 +100,15 @@ class NoteService {
     final db = await database;
     return db.delete(
       NoteFields.tableName,
-      where: '${NoteFields.idColumn} = ?',
+      where: '${NoteFields.id} = ?',
       whereArgs: [id],
     );
+  }
+
+  Future<void> onClose() async {
+    if (_db != null) {
+      await _db!.close();
+      _db = null;
+    }
   }
 }

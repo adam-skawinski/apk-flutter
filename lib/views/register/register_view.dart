@@ -10,25 +10,14 @@ import 'package:dsw55184/widgets/clickable_text/clickable_text.dart';
 import 'package:dsw55184/widgets/custom_input.dart';
 import 'package:dsw55184/widgets/texts/header_text.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
-class RegisterView extends StatefulWidget {
+class RegisterView extends StatelessWidget {
   const RegisterView({super.key});
 
   @override
-  State<RegisterView> createState() => _RegisterViewState();
-}
-
-class _RegisterViewState extends State<RegisterView> {
-  late final RegisterViewModel _controller;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = RegisterViewModel();
-  }
-
-  @override
   Widget build(BuildContext context) {
+    final viewModel = context.read<RegisterViewModel>();
     return SafeArea(
       child: Scaffold(
         backgroundColor: MyColors.whiteColor,
@@ -44,14 +33,14 @@ class _RegisterViewState extends State<RegisterView> {
                       padding: const EdgeInsets.symmetric(horizontal: 12),
                       child: CustomBackButton(
                         text: MyTexts.back,
-                        onPress: () => _controller.onBackButtonPressed(context),
+                        onPress: () => viewModel.onBackButtonPressed(context),
                       ),
                     ),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 20),
 
                       child: Form(
-                        key: _controller.formKey,
+                        key: viewModel.formKey,
                         child: Column(
                           children: [
                             const SizedBox(height: 101),
@@ -59,21 +48,21 @@ class _RegisterViewState extends State<RegisterView> {
                             const SizedBox(height: 46),
                             CustomInput(
                               textLabel: MyTexts.fullNameInputPlaceholder,
-                              controller: _controller.fullNameController,
+                              controller: viewModel.fullNameController,
                               prefixIcon: MyIcons.userLightIcon,
                               validator: FormValidators.fullName,
                             ),
                             const SizedBox(height: 40),
                             CustomInput(
                               textLabel: MyTexts.emailInputPlaceholder,
-                              controller: _controller.emailController,
+                              controller: viewModel.emailController,
                               prefixIcon: MyIcons.emailIcon,
                               validator: FormValidators.email,
                             ),
                             const SizedBox(height: 40),
                             CustomInput(
                               textLabel: MyTexts.passwordInputPlaceholder,
-                              controller: _controller.passwordController,
+                              controller: viewModel.passwordController,
                               prefixIcon: MyIcons.passwordOutlineIcon,
                               suffixIcon: MyIcons.eyeIcon,
                               obscure: true,
@@ -83,26 +72,26 @@ class _RegisterViewState extends State<RegisterView> {
                             CustomInput(
                               textLabel:
                                   MyTexts.confirmPasswordInputPlaceholder,
-                              controller: _controller.confirmPasswordController,
+                              controller: viewModel.confirmPasswordController,
                               prefixIcon: MyIcons.passwordOutlineIcon,
                               suffixIcon: MyIcons.eyeIcon,
                               obscure: true,
                               validator: (value) =>
                                   FormValidators.confirmPassword(
                                     value,
-                                    _controller.passwordController.text,
+                                    viewModel.passwordController.text,
                                   ),
                             ),
                             const SizedBox(height: 80),
                             CustomButton(
                               title: MyTexts.signUp,
-                              onPress: ()=>_controller.onSingUpPressed(context),
+                              onPress: () => viewModel.onSingUpPressed(context),
                             ),
                             const SizedBox(height: 60),
                             ClickableText(
                               normalText: MyTexts.alreadyHaveAnAccount,
                               clickableText: MyTexts.signIn,
-                              onTap: ()=>_controller.onLoginPressed(context),
+                              onTap: () => viewModel.onLoginPressed(context),
                             ),
                             const SizedBox(height: 62),
                           ],

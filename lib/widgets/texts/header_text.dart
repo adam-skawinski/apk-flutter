@@ -4,7 +4,7 @@ import 'package:flutter/cupertino.dart';
 class HeaderText extends StatelessWidget {
   final String text;
 
-  const HeaderText({super.key, required this.text});
+  const HeaderText({required this.text, super.key});
 
   @override
   Widget build(BuildContext context) {
