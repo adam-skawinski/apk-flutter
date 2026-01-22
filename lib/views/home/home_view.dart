@@ -1,3 +1,4 @@
+import 'package:dsw55184/app/app_routes_path.dart';
 import 'package:dsw55184/utils/my_colors.dart';
 import 'package:dsw55184/views/home/home_viewmodel.dart';
 import 'package:dsw55184/widgets/app_bar/build_app_bar.dart';
@@ -5,6 +6,7 @@ import 'package:dsw55184/widgets/lists/notes_list.dart';
 import 'package:dsw55184/widgets/loading_indicators/custom_loading_indicator.dart';
 import 'package:dsw55184/widgets/note_item/empty_notes.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 class HomeView extends StatefulWidget {
@@ -32,7 +34,7 @@ class _HomeViewState extends State<HomeView> {
       return NotesList(
         notes: viewModel.notes,
         onDelete: (id) async {
-          await viewModel.onDeleteNotePressed(context, id);
+          await viewModel.deleteNote(id);
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
               backgroundColor: Colors.red,
@@ -51,14 +53,17 @@ class _HomeViewState extends State<HomeView> {
     return Scaffold(
       backgroundColor: MyColors.whiteColor,
       appBar: buildAppBar(
-        onLogout: () => viewModel.onLogout(context),
+        onLogout: () async {
+          await viewModel.logout();
+          context.go(AppRoutesPath.login);
+        },
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 10),
         child: bodyContent(),
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () => viewModel.onAddNotePressed(context),
+        onPressed: () => context.go(AppRoutesPath.addNote),
         backgroundColor: const Color.fromRGBO(240, 240, 240, 1),
 
         child: const Icon(Icons.add),

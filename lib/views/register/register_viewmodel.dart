@@ -1,9 +1,8 @@
-import 'package:dsw55184/app/app_routes_path.dart';
 import 'package:dsw55184/data/services/auth_service.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:go_router/go_router.dart';
 
 class RegisterViewModel with ChangeNotifier {
+  final AuthService _authService;
   final TextEditingController fullNameController = TextEditingController();
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
@@ -11,18 +10,13 @@ class RegisterViewModel with ChangeNotifier {
       TextEditingController();
   final _formKey = GlobalKey<FormState>();
 
+  RegisterViewModel(this._authService);
+
   GlobalKey<FormState> get formKey => _formKey;
 
-  Future<void> onSingUpPressed(BuildContext context) async {
-    await AuthService.register(context: context, formKey: formKey);
-  }
-
-  void onLoginPressed(BuildContext context) {
-    context.go(AppRoutesPath.login);
-  }
-
-  void onBackButtonPressed(BuildContext context) {
-    context.go(AppRoutesPath.login);
+  Future<bool> singIn() async {
+    if(!_formKey.currentState!.validate()) return false;
+    return _authService.register();
   }
 
   @override

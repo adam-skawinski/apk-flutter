@@ -1,5 +1,6 @@
 import 'package:dsw55184/app/app_routes_path.dart';
 import 'package:dsw55184/data/models/note.dart';
+import 'package:dsw55184/data/services/auth_service.dart';
 import 'package:dsw55184/data/services/note_service.dart';
 import 'package:dsw55184/data/services/shared_preferences_service.dart';
 import 'package:dsw55184/views/add_note/form_note_view.dart';
@@ -17,7 +18,7 @@ GoRouter createRouter() {
   return GoRouter(
     initialLocation: AppRoutesPath.login,
     redirect: (context, state) async {
-      final isLoggedIn = await SharedPreferencesService.getLoginStatus();
+      final isLoggedIn = await SharedPreferencesService().getLoginStatus();
 
       if (isLoggedIn &&
           (state.uri.path == AppRoutesPath.login ||
@@ -35,29 +36,32 @@ GoRouter createRouter() {
     routes: [
       GoRoute(
         path: AppRoutesPath.login,
-        builder: (_, _) => ChangeNotifierProvider(
-          create: (_) => LoginViewModel(),
+        builder: (context, __) => ChangeNotifierProvider(
+          create: (_) => LoginViewModel(context.read<AuthService>()),
           child: const LoginView(),
         ),
       ),
       GoRoute(
         path: AppRoutesPath.register,
-        builder: (_, _) => ChangeNotifierProvider(
-          create: (_) => RegisterViewModel(),
+        builder: (context, __) => ChangeNotifierProvider(
+          create: (_) => RegisterViewModel(context.read<AuthService>()),
           child: const RegisterView(),
         ),
       ),
       GoRoute(
         path: AppRoutesPath.home,
-        builder: (_, _) => ChangeNotifierProvider(
-          create: (_) => HomeViewModel(NoteService.instance),
+        builder: (context, _) => ChangeNotifierProvider(
+          create: (_) => HomeViewModel(
+            context.read<NoteService>(),
+            context.read<AuthService>(),
+          ),
           child: const HomeView(),
         ),
       ),
       GoRoute(
         path: AppRoutesPath.addNote,
-        builder: (_, _) => ChangeNotifierProvider(
-          create: (_) => FormNoteViewModel(NoteService.instance),
+        builder: (context, _) => ChangeNotifierProvider(
+          create: (_) => FormNoteViewModel(context.read<NoteService>()),
           child: const FormNoteView(),
         ),
       ),
@@ -66,7 +70,8 @@ GoRouter createRouter() {
         builder: (context, state) {
           final note = state.extra! as Note;
           return ChangeNotifierProvider(
-            create: (_) => FormNoteViewModel(NoteService.instance, note: note),
+            create: (_) =>
+                FormNoteViewModel(context.read<NoteService>(), note: note),
             child: const FormNoteView(),
           );
         },

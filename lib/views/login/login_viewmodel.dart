@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 class LoginViewModel with ChangeNotifier {
+  final AuthService _authService;
   final TextEditingController emailController = TextEditingController();
+
   final TextEditingController passwordController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
 
@@ -12,21 +14,18 @@ class LoginViewModel with ChangeNotifier {
   final String _validEmail = 'example@example.com';
   final String _validPassword = 'VeryStrongPassword';
 
+  LoginViewModel(this._authService);
+
   GlobalKey<FormState> get formKey => _formKey;
 
   String get validEmail => _validEmail;
 
   String get validPassword => _validPassword;
 
-  Future<void> onSignInPressed(BuildContext context) async {
-    await AuthService.login(
-      context: context,
-      formKey: _formKey,
-    );
-  }
-
-  void onRegisterPressed(BuildContext context) {
-    context.go(AppRoutesPath.register);
+  Future<bool> onSignInPressed() async {
+    if (!_formKey.currentState!.validate()) return false;
+    await _authService.login();
+    return true;
   }
 
   @override

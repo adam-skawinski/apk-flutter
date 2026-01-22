@@ -21,7 +21,7 @@ class NoteService {
     final databasePath = join(databaseDirPath, 'notes.db');
     final database = await openDatabase(
       databasePath,
-      version: 2,
+      version: 1,
       onCreate: _onCreate,
     );
     return database;

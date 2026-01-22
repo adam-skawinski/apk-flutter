@@ -4,7 +4,7 @@ import 'package:dsw55184/utils/my_texts.dart';
 import 'package:dsw55184/utils/validators/validators.dart';
 import 'package:dsw55184/views/add_note/form_note_viewmodel.dart';
 import 'package:dsw55184/widgets/buttons/custom_button.dart';
-import 'package:dsw55184/widgets/custom_input.dart';
+import 'package:dsw55184/widgets/inputs/custom_input.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';

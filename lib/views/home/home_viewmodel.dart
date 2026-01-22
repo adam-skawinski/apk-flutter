@@ -6,7 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 class HomeViewModel with ChangeNotifier {
-  final NoteService _service;
+  final NoteService _noteService;
+  final AuthService _authService;
 
   final _titleController = TextEditingController();
   final _descriptionController = TextEditingController();
@@ -16,7 +17,7 @@ class HomeViewModel with ChangeNotifier {
   String? _error;
   List<Note> _notes = [];
 
-  HomeViewModel(this._service);
+  HomeViewModel(this._noteService, this._authService);
 
   List<Note> get notes => _notes;
 
@@ -27,21 +28,17 @@ class HomeViewModel with ChangeNotifier {
   GlobalKey<FormState> get formKey => _formKey;
 
   Future<List<Note>> getNotes() async {
-    return _service.getAllNotes();
+    return _noteService.getAllNotes();
   }
 
-  Future<void> onAddNotePressed(BuildContext context) async {
-    context.go(AppRoutesPath.addNote);
-  }
-
-  Future<void> onDeleteNotePressed(BuildContext context, int noteId) async {
-    await _service.deleteNoteById(id: noteId);
-    _notes = await _service.getAllNotes();
+  Future<void> deleteNote(int noteId) async {
+    await _noteService.deleteNoteById(id: noteId);
+    _notes = await _noteService.getAllNotes();
     notifyListeners();
   }
 
-  Future<void> onLogout(BuildContext context) async {
-    await AuthService.logout(context: context);
+  Future<void> logout() async {
+    await _authService.logout();
   }
 
   Future<void> loadNotes() async {
@@ -49,9 +46,10 @@ class HomeViewModel with ChangeNotifier {
     _error = null;
     notifyListeners();
     await Future<void>.delayed(
-        const Duration(seconds: 1)); // WARRING: Only for debug/dev
+      const Duration(seconds: 1),
+    ); // WARRING: Only for debug/dev
     try {
-      _notes = await _service.getAllNotes();
+      _notes = await _noteService.getAllNotes();
     } catch (err) {
       _error = 'Error: $err';
     } finally {
