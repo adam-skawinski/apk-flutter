@@ -4,7 +4,7 @@ class Note {
   final int? id;
   final String title;
   final String description;
-  final String lastModified;
+  final DateTime lastModified;
 
   Note({
     required this.title,
@@ -27,12 +27,12 @@ class Note {
       id: map[NoteFields.id] as int?,
       title: map[NoteFields.title] as String,
       description: map[NoteFields.description] as String,
-      lastModified: map[NoteFields.lastModified] as String,
+      lastModified: DateTime.parse(map[NoteFields.lastModified] as String),
     );
   }
 
   @override
   String toString() {
-    return 'Note{${NoteFields.id}: $id, ${NoteFields.title}: $title, ${NoteFields.description}: $description, ${NoteFields.lastModified}:${lastModified.substring(0,10)}';
+    return 'Note{${NoteFields.id}: $id, ${NoteFields.title}: $title, ${NoteFields.description}: $description, ${NoteFields.lastModified}:${lastModified.toLocal()}';
   }
 }

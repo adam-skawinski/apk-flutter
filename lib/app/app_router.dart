@@ -18,16 +18,16 @@ GoRouter createRouter() {
   return GoRouter(
     initialLocation: AppRoutesPath.login,
     redirect: (context, state) async {
-      final isLoggedIn = await SharedPreferencesService().getLoginStatus();
+      final serviceSharedPreferences = context.read<SharedPreferencesService>();
+      final isLoggedIn = await serviceSharedPreferences.getLoginStatus();
 
       if (isLoggedIn &&
           (state.uri.path == AppRoutesPath.login ||
-              state.uri.path == AppRoutesPath.register) &&
-          state.uri.path != AppRoutesPath.home) {
+              state.uri.path == AppRoutesPath.register)) {
         return AppRoutesPath.home;
       }
 
-      if (!isLoggedIn && state.uri.path == AppRoutesPath.home) {
+      if (!isLoggedIn && (state.uri.path == AppRoutesPath.home)) {
         return AppRoutesPath.login;
       }
 
@@ -36,14 +36,14 @@ GoRouter createRouter() {
     routes: [
       GoRoute(
         path: AppRoutesPath.login,
-        builder: (context, __) => ChangeNotifierProvider(
+        builder: (context, _) => ChangeNotifierProvider(
           create: (_) => LoginViewModel(context.read<AuthService>()),
           child: const LoginView(),
         ),
       ),
       GoRoute(
         path: AppRoutesPath.register,
-        builder: (context, __) => ChangeNotifierProvider(
+        builder: (context, _) => ChangeNotifierProvider(
           create: (_) => RegisterViewModel(context.read<AuthService>()),
           child: const RegisterView(),
         ),

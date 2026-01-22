@@ -3,12 +3,10 @@ import 'package:dsw55184/data/models/note.dart';
 import 'package:dsw55184/data/services/auth_service.dart';
 import 'package:dsw55184/data/services/note_service.dart';
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 
 class HomeViewModel with ChangeNotifier {
   final NoteService _noteService;
   final AuthService _authService;
-
   final _titleController = TextEditingController();
   final _descriptionController = TextEditingController();
   final _formKey = GlobalKey<FormState>();

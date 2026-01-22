@@ -14,7 +14,7 @@ class FormNoteView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final viewModel = context.read<FormNoteViewModel>();
+    final viewModel = context.watch<FormNoteViewModel>();
 
     return Scaffold(
       backgroundColor: MyColors.whiteColor,

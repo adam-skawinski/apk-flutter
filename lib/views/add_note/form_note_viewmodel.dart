@@ -7,7 +7,7 @@ class FormNoteViewModel extends ChangeNotifier {
   final TextEditingController descriptionController = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
-  final NoteService _service;
+  final NoteService _noteService;
   final Note? _note;
 
   bool _isSaving = false;
@@ -18,10 +18,10 @@ class FormNoteViewModel extends ChangeNotifier {
 
   GlobalKey<FormState> get formKey => _formKey;
 
-  FormNoteViewModel(this._service, {Note? note}) : _note = note {
+  FormNoteViewModel(this._noteService, {Note? note}) : _note = note {
     if (isEditingMode) {
-      titleController.text = note!.title;
-      descriptionController.text = note.description;
+      titleController.text = _note!.title;
+      descriptionController.text = _note.description;
     }
   }
 
@@ -29,14 +29,15 @@ class FormNoteViewModel extends ChangeNotifier {
     if (!formKey.currentState!.validate()) return false;
     _isSaving = true;
     notifyListeners();
+    ;
     if (isEditingMode) {
-      await _service.updateNote(
+      await _noteService.updateNote(
         id: _note!.id!,
         title: titleController.text.trim(),
         description: descriptionController.text.trim(),
       );
     } else {
-      await _service.createNote(
+      await _noteService.createNote(
         title: titleController.text.trim(),
         description: descriptionController.text.trim(),
       );

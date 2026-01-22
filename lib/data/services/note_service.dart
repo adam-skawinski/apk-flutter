@@ -30,10 +30,10 @@ class NoteService {
   Future<void> _onCreate(Database db, int version) async {
     await db.execute('''
       CREATE TABLE ${NoteFields.tableName} (
-        ${NoteFields.id} ,
-        ${NoteFields.title} ,
-        ${NoteFields.description} ,
-        ${NoteFields.lastModified} 
+        ${NoteFields.id} ${NoteFields.idType},
+        ${NoteFields.title} ${NoteFields.titleType},
+        ${NoteFields.description} ${NoteFields.descriptionType},
+        ${NoteFields.lastModified} ${NoteFields.lastModifiedType}
       )
     ''');
   }
