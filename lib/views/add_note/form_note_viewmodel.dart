@@ -29,7 +29,6 @@ class FormNoteViewModel extends ChangeNotifier {
     if (!formKey.currentState!.validate()) return false;
     _isSaving = true;
     notifyListeners();
-    ;
     if (isEditingMode) {
       await _noteService.updateNote(
         id: _note!.id!,

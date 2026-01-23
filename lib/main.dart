@@ -9,7 +9,6 @@ void main() async {
   runApp(
     MultiProvider(
       providers: [
-        // Provider<NoteService>(create: (_) => NoteService.instance),
         Provider<AuthService>(
           create: (_) => AuthService.instance,
         ),

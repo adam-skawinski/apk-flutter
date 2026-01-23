@@ -25,7 +25,11 @@ class MyTexts {
   static const emailMessageError = 'Invalid email.';
   static const passwordMessageError = 'Invalid password.';
   static const confirmMessageError = "Passwords isn't same.";
-  static const invalidValues = 'Invalid values.';
+  static const invalidValues = 'Invalid value.';
+  static const required = 'Field is required.';
+  static const invalidEmail = 'Invalid Email.';
+  static const passwordLength =
+      'The password must be at least 8 characters long.';
 
   // App bar
   static const myNotes = 'My notes';
@@ -35,4 +39,6 @@ class MyTexts {
   static const addNote = 'Add Note';
   static const add = 'Add';
   static const save = 'Save';
+
+  // Valid info
 }

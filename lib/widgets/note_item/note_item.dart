@@ -1,5 +1,6 @@
 import 'package:dsw55184/app/app_routes_path.dart';
 import 'package:dsw55184/data/models/note.dart';
+import 'package:dsw55184/utils/my_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -49,7 +50,7 @@ class NoteItem extends StatelessWidget {
                   Text(
                     note.title,
                     style: const TextStyle(
-                      fontWeight: FontWeight.bold,
+                      fontWeight: FontWeight.w400,
                       fontSize: 28,
                     ),
                   ),
@@ -57,7 +58,7 @@ class NoteItem extends StatelessWidget {
                   Text(
                     lastModified,
                     style: const TextStyle(
-                      color: Color.fromRGBO(100, 100, 100, 1),
+                      color: MyColors.gray,
                       fontSize: 14,
                     ),
                   ),

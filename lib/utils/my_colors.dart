@@ -7,5 +7,5 @@ class MyColors {
   static const purpleLightColor = Color(0xFFF7EDFA);
 
   static const whiteColor = Color(0xFFFFFFFF);
-
+  static const gray = Color(0xFF646464);
 }

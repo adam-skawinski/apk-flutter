@@ -70,7 +70,7 @@ class LoginView extends StatelessWidget {
                     child: Text(
                       MyTexts.forgetPassword,
                       style: TextStyle(
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w400,
                         color: MyColors.purpleColor,
                       ),
                     ),

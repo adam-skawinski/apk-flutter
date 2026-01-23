@@ -1,13 +1,15 @@
+import 'package:dsw55184/utils/my_texts.dart';
+
 class PasswordValidator {
   static String? validate(String? value, String? checkValue) {
     if (value == null || value.isEmpty) {
-      return 'Hasło jest wymagane.';
+      return MyTexts.required;
     }
     if (value.length < 8) {
-      return 'Wymagane 8 znaków.';
+      return MyTexts.passwordLength;
     }
     if ((checkValue != null) && (value != checkValue)) {
-      return 'brawniness hasło'; //TODO: refactor
+      return MyTexts.confirmMessageError; //TODO: refactor
     }
     return null;
   }

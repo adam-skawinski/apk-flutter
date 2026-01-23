@@ -14,7 +14,7 @@ class HeaderText extends StatelessWidget {
         text,
         style: const TextStyle(
           color: MyColors.purpleColor,
-          fontWeight: FontWeight.bold,
+          fontWeight: FontWeight.w400,
           fontSize: 30,
         ),
       ),

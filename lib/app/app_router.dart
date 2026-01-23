@@ -20,6 +20,11 @@ GoRouter createRouter() {
     redirect: (context, state) async {
       final serviceSharedPreferences = context.read<SharedPreferencesService>();
       final isLoggedIn = await serviceSharedPreferences.getLoginStatus();
+      final protectPath = [
+        AppRoutesPath.home,
+        AppRoutesPath.addNote,
+        AppRoutesPath.editNote,
+      ];
 
       if (isLoggedIn &&
           (state.uri.path == AppRoutesPath.login ||
@@ -27,7 +32,7 @@ GoRouter createRouter() {
         return AppRoutesPath.home;
       }
 
-      if (!isLoggedIn && (state.uri.path == AppRoutesPath.home)) {
+      if (!isLoggedIn && protectPath.any(state.uri.path.startsWith)) {
         return AppRoutesPath.login;
       }
 
@@ -48,33 +53,42 @@ GoRouter createRouter() {
           child: const RegisterView(),
         ),
       ),
-      GoRoute(
-        path: AppRoutesPath.home,
-        builder: (context, _) => ChangeNotifierProvider(
-          create: (_) => HomeViewModel(
-            context.read<NoteService>(),
-            context.read<AuthService>(),
+      ShellRoute(
+        builder: (context, state, child) => MultiProvider(
+          providers: [Provider(create: (_) => NoteService.instance)],
+          child: child,
+        ),
+
+        routes: [
+          GoRoute(
+            path: AppRoutesPath.home,
+            builder: (context, _) => ChangeNotifierProvider(
+              create: (_) => HomeViewModel(
+                context.read<NoteService>(),
+                context.read<AuthService>(),
+              ),
+              child: const HomeView(),
+            ),
           ),
-          child: const HomeView(),
-        ),
-      ),
-      GoRoute(
-        path: AppRoutesPath.addNote,
-        builder: (context, _) => ChangeNotifierProvider(
-          create: (_) => FormNoteViewModel(context.read<NoteService>()),
-          child: const FormNoteView(),
-        ),
-      ),
-      GoRoute(
-        path: '${AppRoutesPath.editNote}/:id',
-        builder: (context, state) {
-          final note = state.extra! as Note;
-          return ChangeNotifierProvider(
-            create: (_) =>
-                FormNoteViewModel(context.read<NoteService>(), note: note),
-            child: const FormNoteView(),
-          );
-        },
+          GoRoute(
+            path: AppRoutesPath.addNote,
+            builder: (context, _) => ChangeNotifierProvider(
+              create: (_) => FormNoteViewModel(context.read<NoteService>()),
+              child: const FormNoteView(),
+            ),
+          ),
+          GoRoute(
+            path: '${AppRoutesPath.editNote}/:id',
+            builder: (context, state) {
+              final note = state.extra! as Note;
+              return ChangeNotifierProvider(
+                create: (_) =>
+                    FormNoteViewModel(context.read<NoteService>(), note: note),
+                child: const FormNoteView(),
+              );
+            },
+          ),
+        ],
       ),
     ],
   );

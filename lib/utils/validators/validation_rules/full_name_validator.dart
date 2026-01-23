@@ -1,3 +1,5 @@
+import 'package:dsw55184/utils/my_texts.dart';
+
 class FullNameValidator {
   static bool isValid(String fullName) {
     return fullName.isNotEmpty && fullName.length <= 250;
@@ -5,10 +7,10 @@ class FullNameValidator {
 
   static String? validate(String? value) {
     if (value == null || value.isEmpty) {
-      return 'Imię i nazwisko są wymagane';
+      return MyTexts.invalidValues;
     }
     if (!isValid(value.trim())) {
-      return 'Imię/nazwisko nie może przekraczać 250 znaków';
+      return MyTexts.invalidValues;
     }
     return null;
   }

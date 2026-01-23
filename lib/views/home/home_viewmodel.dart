@@ -1,4 +1,3 @@
-import 'package:dsw55184/app/app_routes_path.dart';
 import 'package:dsw55184/data/models/note.dart';
 import 'package:dsw55184/data/services/auth_service.dart';
 import 'package:dsw55184/data/services/note_service.dart';

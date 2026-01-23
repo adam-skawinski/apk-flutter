@@ -1,10 +1,12 @@
+import 'package:dsw55184/utils/my_texts.dart';
+
 class ConfirmPasswordValidator {
   static String? validate(String? value, String? checkValue) {
     if (value == null || value.isEmpty) {
-      return 'Hasło jest wymagany.';
+      return MyTexts.required;
     }
     if (value != checkValue) {
-      return 'Hasła muszą być identyczne.';
+      return MyTexts.confirmMessageError;
     }
     return null;
   }

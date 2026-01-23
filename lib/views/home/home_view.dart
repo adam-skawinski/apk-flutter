@@ -41,7 +41,7 @@ class _HomeViewState extends State<HomeView> {
               content: Center(
                 child: Text(
                   'Deleted',
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.w400),
                 ),
               ),
             ),

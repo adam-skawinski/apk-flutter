@@ -1,3 +1,4 @@
+import 'package:dsw55184/utils/my_texts.dart';
 import 'package:dsw55184/utils/regex_patterns.dart';
 
 class EmailValidator {
@@ -7,13 +8,13 @@ class EmailValidator {
 
   static String? validate(String? value, String? checkValue) {
     if ((checkValue != null) && (value != checkValue)) {
-      return 'Niepoprawny email.';
+      return MyTexts.invalidEmail;
     }
     if (value == null || value.isEmpty) {
-      return 'Email jest wymagany.';
+      return MyTexts.required;
     }
     if (!isValid(value.trim())) {
-      return 'Podaj prawidłowy adres email.';
+      return MyTexts.invalidEmail;
     }
     return null;
   }
