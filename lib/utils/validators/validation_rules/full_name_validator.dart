@@ -7,7 +7,7 @@ class FullNameValidator {
 
   static String? validate(String? value) {
     if (value == null || value.isEmpty) {
-      return MyTexts.invalidValues;
+      return MyTexts.required;
     }
     if (!isValid(value.trim())) {
       return MyTexts.invalidValues;

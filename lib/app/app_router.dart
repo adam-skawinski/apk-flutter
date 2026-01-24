@@ -3,14 +3,14 @@ import 'package:dsw55184/data/models/note.dart';
 import 'package:dsw55184/data/services/auth_service.dart';
 import 'package:dsw55184/data/services/note_service.dart';
 import 'package:dsw55184/data/services/shared_preferences_service.dart';
+import 'package:dsw55184/view_models/app_note/form_note_viewmodel.dart';
+import 'package:dsw55184/view_models/home/home_viewmodel.dart';
+import 'package:dsw55184/view_models/login/login_viewmodel.dart';
+import 'package:dsw55184/view_models/register/register_viewmodel.dart';
 import 'package:dsw55184/views/add_note/form_note_view.dart';
-import 'package:dsw55184/views/add_note/form_note_viewmodel.dart';
 import 'package:dsw55184/views/home/home_view.dart';
-import 'package:dsw55184/views/home/home_viewmodel.dart';
 import 'package:dsw55184/views/login/login_view.dart';
-import 'package:dsw55184/views/login/login_viewmodel.dart';
 import 'package:dsw55184/views/register/register_view.dart';
-import 'package:dsw55184/views/register/register_viewmodel.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 

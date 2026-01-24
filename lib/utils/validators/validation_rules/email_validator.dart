@@ -7,12 +7,13 @@ class EmailValidator {
   }
 
   static String? validate(String? value, String? checkValue) {
-    if ((checkValue != null) && (value != checkValue)) {
-      return MyTexts.invalidEmail;
-    }
     if (value == null || value.isEmpty) {
       return MyTexts.required;
     }
+    if ((checkValue != null) && (value != checkValue)) {
+      return MyTexts.invalidEmail;
+    }
+
     if (!isValid(value.trim())) {
       return MyTexts.invalidEmail;
     }

@@ -25,7 +25,7 @@ class ClickableText extends StatelessWidget {
             TextSpan(
               text: clickableText,
               style: const TextStyle(
-                fontWeight: FontWeight.w400,
+                fontWeight: FontWeight.bold,
                 color: MyColors.purpleColor,
               ),
               recognizer: TapGestureRecognizer()..onTap = onTap,

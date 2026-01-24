@@ -47,7 +47,7 @@ class HomeViewModel with ChangeNotifier {
     ); // WARRING: Only for debug/dev
     try {
       _notes = await _noteService.getAllNotes();
-    } catch (err) {
+    } on Exception catch (err) {
       _error = 'Error: $err';
     } finally {
       _isLoading = false;

@@ -4,7 +4,7 @@ import 'package:dsw55184/utils/my_icons.dart';
 import 'package:dsw55184/utils/my_images.dart';
 import 'package:dsw55184/utils/my_texts.dart';
 import 'package:dsw55184/utils/validators/validators.dart';
-import 'package:dsw55184/views/register/register_viewmodel.dart';
+import 'package:dsw55184/view_models/register/register_viewmodel.dart';
 import 'package:dsw55184/widgets/buttons/custom_back_button.dart';
 import 'package:dsw55184/widgets/buttons/custom_button.dart';
 import 'package:dsw55184/widgets/clickable_text/clickable_text.dart';

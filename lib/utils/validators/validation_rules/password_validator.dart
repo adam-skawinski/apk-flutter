@@ -9,7 +9,7 @@ class PasswordValidator {
       return MyTexts.passwordLength;
     }
     if ((checkValue != null) && (value != checkValue)) {
-      return MyTexts.confirmMessageError; //TODO: refactor
+      return MyTexts.passwordMessageError;
     }
     return null;
   }

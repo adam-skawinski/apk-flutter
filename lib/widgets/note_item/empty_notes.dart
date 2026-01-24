@@ -10,7 +10,7 @@ class EmptyNotes extends StatelessWidget {
     return const Center(
       child: Text(
         MyTexts.emptyNotes,
-        style: TextStyle(fontSize: 25, color: MyColors.purpleBorderColor, fontWeight: FontWeight.w400),
+        style: TextStyle(fontSize: 25, color: MyColors.purpleBorderColor, fontWeight: FontWeight.bold),
       ),
     );
   }

@@ -2,7 +2,7 @@ import 'package:dsw55184/app/app_routes_path.dart';
 import 'package:dsw55184/utils/my_colors.dart';
 import 'package:dsw55184/utils/my_texts.dart';
 import 'package:dsw55184/utils/validators/validators.dart';
-import 'package:dsw55184/views/add_note/form_note_viewmodel.dart';
+import 'package:dsw55184/view_models/app_note/form_note_viewmodel.dart';
 import 'package:dsw55184/widgets/buttons/custom_button.dart';
 import 'package:dsw55184/widgets/inputs/custom_input.dart';
 import 'package:flutter/material.dart';
@@ -14,7 +14,7 @@ class FormNoteView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final viewModel = context.watch<FormNoteViewModel>();
+    final viewModel = context.read<FormNoteViewModel>();
 
     return Scaffold(
       backgroundColor: MyColors.whiteColor,

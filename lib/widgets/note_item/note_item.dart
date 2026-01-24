@@ -50,7 +50,7 @@ class NoteItem extends StatelessWidget {
                   Text(
                     note.title,
                     style: const TextStyle(
-                      fontWeight: FontWeight.w400,
+                      fontWeight: FontWeight.bold,
                       fontSize: 28,
                     ),
                   ),

@@ -7,6 +7,7 @@ class MyTexts {
   static const forgetPassword = 'Forget password';
   static const dontHaveAccount = "Don't have Account ? ";
   static const alreadyHaveAnAccount = 'Already have an account ? ';
+  static const deleted = 'Deleted';
 
   // Buttons
   static const back = 'Back';
@@ -24,12 +25,13 @@ class MyTexts {
   static const fullNameMessageError = 'Invalid full name.';
   static const emailMessageError = 'Invalid email.';
   static const passwordMessageError = 'Invalid password.';
-  static const confirmMessageError = "Passwords isn't same.";
+  static const confirmMessageError = "Passwords aren't same.";
   static const invalidValues = 'Invalid value.';
   static const required = 'Field is required.';
   static const invalidEmail = 'Invalid Email.';
   static const passwordLength =
       'The password must be at least 8 characters long.';
+  static const errorFetchData = 'Something was wrong :(';
 
   // App bar
   static const myNotes = 'My notes';
@@ -40,5 +42,4 @@ class MyTexts {
   static const add = 'Add';
   static const save = 'Save';
 
-  // Valid info
 }

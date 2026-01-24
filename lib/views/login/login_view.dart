@@ -4,7 +4,7 @@ import 'package:dsw55184/utils/my_icons.dart';
 import 'package:dsw55184/utils/my_images.dart';
 import 'package:dsw55184/utils/my_texts.dart';
 import 'package:dsw55184/utils/validators/validators.dart';
-import 'package:dsw55184/views/login/login_viewmodel.dart';
+import 'package:dsw55184/view_models/login/login_viewmodel.dart';
 import 'package:dsw55184/widgets/buttons/custom_button.dart';
 import 'package:dsw55184/widgets/clickable_text/clickable_text.dart';
 import 'package:dsw55184/widgets/inputs/custom_input.dart';
@@ -70,7 +70,7 @@ class LoginView extends StatelessWidget {
                     child: Text(
                       MyTexts.forgetPassword,
                       style: TextStyle(
-                        fontWeight: FontWeight.w400,
+                        fontWeight: FontWeight.bold,
                         color: MyColors.purpleColor,
                       ),
                     ),
