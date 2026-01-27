@@ -3,7 +3,6 @@ import 'package:dsw55184/data/tables_column/note_fields.dart';
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 
-//TODO: create docs
 class NoteService {
   static Database? _db;
   static final NoteService instance = NoteService._instance();
@@ -38,10 +37,6 @@ class NoteService {
     ''');
   }
 
-  //// Add task
-  ////
-  //// [title] - (string) title of notes
-  //// [description] - (String) description for notes
   Future<void> createNote({
     required String title,
     required String description,
@@ -54,7 +49,6 @@ class NoteService {
     });
   }
 
-  //// [@return] - Return all notes
   Future<List<Note>> getAllNotes() async {
     final db = await database;
     final noteMaps = await db.query(

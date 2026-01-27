@@ -31,8 +31,16 @@ class _HomeViewState extends State<HomeView> {
     final viewModel = context.watch<HomeViewModel>();
     Widget bodyContent() {
       if (viewModel.isLoading) return const CustomLoadingIndicators();
-      if (viewModel.error == null) return const EmptyNotes();
-      if (viewModel.notes.isEmpty) return const EmptyNotes();
+      if (viewModel.error != null) {
+        return const ScreenMessage(
+          textMessage: MyTexts.errorFetchData,
+        );
+      }
+      if (viewModel.notes.isEmpty) {
+        return const ScreenMessage(
+          textMessage: MyTexts.emptyNotes,
+        );
+      }
       return NotesList(
         notes: viewModel.notes,
         onDelete: (id) async {

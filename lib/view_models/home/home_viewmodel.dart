@@ -48,7 +48,7 @@ class HomeViewModel with ChangeNotifier {
     try {
       _notes = await _noteService.getAllNotes();
     } on Exception catch (err) {
-      _error = 'Error: $err';
+      _error = err.toString();
     } finally {
       _isLoading = false;
       notifyListeners();

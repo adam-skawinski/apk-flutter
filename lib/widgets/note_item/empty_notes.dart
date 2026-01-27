@@ -1,16 +1,21 @@
 import 'package:dsw55184/utils/my_colors.dart';
-import 'package:dsw55184/utils/my_texts.dart';
 import 'package:flutter/cupertino.dart';
 
-class EmptyNotes extends StatelessWidget {
-  const EmptyNotes({super.key});
+class ScreenMessage extends StatelessWidget {
+  final String textMessage;
+
+  const ScreenMessage({this.textMessage = 'Message', super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const Center(
+    return Center(
       child: Text(
-        MyTexts.emptyNotes,
-        style: TextStyle(fontSize: 25, color: MyColors.purpleBorderColor, fontWeight: FontWeight.bold),
+        textMessage,
+        style: const TextStyle(
+          fontSize: 25,
+          color: MyColors.purpleBorderColor,
+          fontWeight: FontWeight.bold,
+        ),
       ),
     );
   }
